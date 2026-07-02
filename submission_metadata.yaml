@@ -1,0 +1,95 @@
+# Redrob Hackathon — Submission Metadata
+
+team_name: "TME Gen6.5"  # fill in before submitting
+
+primary_contact:
+  name: "Sujay Haridas"
+  email: "sujay.s.haridas@email.com"
+  phone: "+91-8010547251"
+
+team_members:
+  - name: "Sujay Haridas"
+    email: "sujay.s.haridas@email.com"
+    role: "ML, Architect, Lead Engineer"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/YOUR_USERNAME/YOUR_REPO"
+
+sandbox_link: "https://colab.research.google.com/YOUR_NOTEBOOK_LINK"
+
+reproduce_command: "python rank.py --candidates candidates.jsonl --out submission.csv"
+
+# ============================================================================
+# Compute environment  — fill these in from your actual machine
+# ============================================================================
+compute:
+  platform: "Windows 11 / Local machine"    # update to match your machine
+  cpu_cores: 16                             # update to match
+  ram_gb: 16
+  python_version: "3.14"                    # update: python --version
+  os: "Windows 11"                          # update to match
+  uses_gpu_for_inference: false             # rank.py uses no GPU — confirmed
+  has_network_during_ranking: false         # rank.py makes no network calls — confirmed
+  pre_computation_required: false           # rank.py works standalone with no precomputed artifacts
+  pre_computation_time_minutes: 0
+  # NOTE: We also tested offline embedding precomputation (precompute_embeddings.py)
+  # as an optional upgrade — both all-MiniLM-L6-v2 (~19 min CPU) and
+  # BAAI/bge-small-en-v1.5 (~1.5h CPU) were evaluated and rejected.
+  # See README.md Section 14 and README_methodology.md Sections 9–10 for evidence.
+  # The ranking step itself never required precomputation.
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+ai_tools_used:
+  - "Claude"
+  - "ChatGPT"
+  - "Gemini"
+  # Claude and Chatgpt was used extensively for architecture discussion, dataset exploration,
+  # writing and iterating on scoring functions, and documentation.
+  # All candidate data analysis was run locally; no candidate data was fed to
+  # any external LLM or API.
+
+ai_usage_summary: |
+  Used claude and chatgpt and gemini throughout for architecture design discussion,
+  iterative scoring-function development, and documentation. The AI was used
+  as a thinking partner and code reviewer — all data analysis, testing, and
+  validation was run locally against the real 100k-row dataset. No candidate
+  data was sent to any external LLM or API at any point. The key engineering
+  decisions (rejecting FAISS, rejecting learned rankers, testing and rejecting
+  two embedding models, the production-context co-occurrence check, the
+  confidence multiplier design) were all informed by actual dataset measurements
+  rather than taken from AI suggestions at face value.
+  Gemini was mostly used for documentation refining and grammar checking.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Deterministic, explainable single-pass ranker over all 100k candidates.
+  Five sub-scores: technical (vector-DB/retrieval/eval keyword depth, with
+  production-context requiring same-role co-occurrence to avoid the 72%
+  generic-production false-positive rate), behavioral (response rate, recency,
+  GitHub, interview/offer signals), product-company experience (years at
+  tech-product vs. services/traditional industries), availability (bucketed
+  notice period, location-or-relocation, open-to-work), and TF-IDF semantic
+  similarity to the JD (chosen over neural embeddings after testing both
+  all-MiniLM-L6-v2 and BAAI/bge-small-en-v1.5 — both rated AI-buzzword decoy
+  profiles above the pool median). Hard excludes for honeypots (44 caught via
+  tenure-mismatch and zero-duration expertise checks). Graduated penalties for
+  JD-hedged disqualifiers. Multiplicative confidence bonus capped at 1.4× for
+  candidates hitting all four JD-defining signals simultaneously (only 68 of
+  100k do). Runtime: ~47 seconds. Every reasoning string is interpolated from
+  stored sub-scores — no LLM, no hallucination risk.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true        # explicitly tested: 44 candidates excluded
+  reproduction_tested: true        # validated with validate_submission.py

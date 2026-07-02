@@ -1,0 +1,3 @@
+ sentence-transformers>=2.2
+# Install separately, only needed for the OFFLINE embedding precompute step.
+# The ranking step (rank.py + requirements.txt) never needs this.
