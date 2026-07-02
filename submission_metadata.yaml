@@ -15,9 +15,9 @@ team_members:
 # ============================================================================
 # Code and reproducibility
 # ============================================================================
-github_repo: "https://github.com/YOUR_USERNAME/YOUR_REPO"
+github_repo: "https://github.com/Theclasspro1/Redrob_hac"
 
-sandbox_link: "https://colab.research.google.com/YOUR_NOTEBOOK_LINK"
+sandbox_link: "https://tmegem65.streamlit.app/"
 
 reproduce_command: "python rank.py --candidates candidates.jsonl --out submission.csv"
 
