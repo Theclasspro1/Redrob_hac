@@ -201,7 +201,7 @@ BGE models are retrieval-tuned for asymmetric query-passage matching — the the
 
 | Metric | all-MiniLM-L6-v2 | BAAI/bge-small-en-v1.5 |
 |---|---|---|
-| Precompute time (CPU) | ~19 min | **~6.5 hours** |
+| Precompute time (CPU) | ~19 min | **~1.5 hours** |
 | Score range | 0.34–0.75, std 0.042 | 0.65–0.87, std 0.024 (even narrower) |
 | Group 0→1 monotonic? | ❌ No | ❌ No |
 | Correlation with technical signals | 0.102 | 0.178 |
